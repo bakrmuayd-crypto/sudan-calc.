@@ -1,0 +1,13 @@
+import streamlit as st
+
+# إعداد الصفحة
+st.set_page_config(page_title="المحاسب الذكي", page_icon="🇸🇩")
+
+st.title("🇸🇩 منظومة المحاسب الذكي")
+st.write("مرحباً بك! التطبيق يعمل الآن بنجاح.")
+
+# واجهة بسيطة للتجربة
+salary = st.number_input("أدخل الراتب الأساسي:", min_value=0, value=5000)
+if st.button("احسب الصافي"):
+    st.balloons()
+    st.success(f"الصافي التقريبي هو: {salary * 0.95:,}")
