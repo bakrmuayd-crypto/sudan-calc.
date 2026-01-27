@@ -1,3 +1,4 @@
+from database import init_db, save_record, get_all_records
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -5,7 +6,7 @@ import requests
 
 # 1. إعدادات المنصة المتقدمة
 st.set_page_config(page_title="Global Smart Accountant Pro", page_icon="🌍", layout="wide")
-
+init_db()
 # جلب أسعار الصرف الحية (API)
 @st.cache_data(ttl=3600)
 def get_live_rates():
@@ -89,3 +90,23 @@ if selected_country != "Sudan 🇸🇩":
 st.subheader(T["export"])
 csv = pd.DataFrame({"Field": ["Country", "Net"], "Value": [selected_country, net_v]}).to_csv().encode('utf-8-sig')
 st.download_button("⬇️ Download CSV", csv, "Report.csv", "text/csv")
+st.divider()
+st.subheader("💾 Database Management / إدارة البيانات")
+
+if st.button("Save this Calculation / حفظ هذه العملية"):
+    save_record(selected_country, net_val, rem_v)
+    st.success("Successfully saved to database! / تم الحفظ بنجاح")
+
+if st.checkbox("Show My History / عرض السجلات المحفوظة"):
+    history_df = get_all_records()
+    st.dataframe(history_df, use_container_width=True) 
+st.divider()
+st.subheader("💾 Database Management / إدارة البيانات")
+
+if st.button("Save this Calculation / حفظ هذه العملية"):
+    save_record(selected_country, net_val, rem_v)
+    st.success("Successfully saved to database! / تم الحفظ بنجاح")
+
+if st.checkbox("Show My History / عرض السجلات المحفوظة"):
+    history_df = get_all_records()
+    st.dataframe(history_df, use_container_width=True)
